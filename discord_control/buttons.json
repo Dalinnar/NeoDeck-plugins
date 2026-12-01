@@ -1,0 +1,102 @@
+{
+    "discord_control": {
+        "Mute": {
+            "command": "/discord_toggle_mute",
+            "toggleable": true,
+            "style": {
+                "image": "mic.svg",
+                "image_size": "60%"
+            },
+            "on_appearance": {
+                "image": "mic_off.svg",
+                "background_color": "#da373c",
+                "text_color": "#ffffff"
+            }
+        },
+        "Deafen": {
+            "command": "/discord_toggle_deafen",
+            "toggleable": true,
+            "style": {
+                "image": "headphones.svg",
+                "image_size": "60%"
+            },
+            "on_appearance": {
+                "image": "headphones_off.svg",
+                "background_color": "#da373c",
+                "text_color": "#ffffff"
+            }
+        },
+        "Mic Volume": {
+            "command": "!discord_input_volume",
+            "min": "0",
+            "max": "100",
+            "style": {}
+        },
+        "Output Volume": {
+            "command": "!discord_output_volume",
+            "min": "0",
+            "max": "200",
+            "style": {}
+        },
+        "Join Voice Channel": {
+            "command": "/discord_join_voice_channel {channel_id}",
+            "inputs": [
+                {
+                    "TYPE": "input text",
+                    "name": "channel_id",
+                    "label": "Channel ID (Discord Dev Mode > Copy Channel ID)",
+                    "required": true
+                }
+            ],
+            "style": {}
+        },
+        "Leave Voice Channel": {
+            "command": "/discord_leave_voice_channel",
+            "style": {}
+        },
+        "Set User Volume": {
+            "command": "/discord_set_user_volume {user_id} {volume}",
+            "inputs": [
+                {
+                    "TYPE": "input text",
+                    "name": "user_id",
+                    "label": "User ID",
+                    "required": true
+                },
+                {
+                    "TYPE": "input number",
+                    "name": "volume",
+                    "label": "Volume (0-200)",
+                    "required": true
+                }
+            ],
+            "style": {}
+        },
+        "Toggle Mute User": {
+            "command": "/discord_set_user_mute {user_id} {mute}",
+            "inputs": [
+                {
+                    "TYPE": "input text",
+                    "name": "user_id",
+                    "label": "User ID",
+                    "required": true
+                },
+                {
+                    "TYPE": "select",
+                    "name": "mute",
+                    "label": "Mute?",
+                    "options": {
+                        "true": "Mute",
+                        "false": "Unmute"
+                    },
+                    "required": true
+                }
+            ],
+            "style": {}
+        },
+        "Current Call": {
+            "command": "$open_call_participants()",
+            "style": {}
+        }
+    }
+}
