@@ -6,3 +6,6 @@ PLUGIN_TEMPLATE_button_name_2__arg_1_name=button action
 PLUGIN_TEMPLATE_button_name_2__btn_name=button name 3132
 
 PLUGIN_TEMPLATE_CATEGORY_NAME=Plugin Template
+
+MEGA_MACROS_CATEGORY_NAME=Mega Macros
+MEGA_MACROS_multiple_actions__btn_name=create counter
