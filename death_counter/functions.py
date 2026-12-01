@@ -1,15 +1,8 @@
-from flask import request, jsonify
-import re
 import os
-# FUNCTION 1
-def modify_counter(message, operation):
-    """Modifica el contador en el archivo según la operación: 'add', 'substract' o 'set'."""
-    match = re.match(r"/\w+ \[(.+?)\] (-?\d+)", message)
-    if not match:
-        print("Formato inválido")
-        return
 
-    route, value = match.group(1), int(match.group(2))
+
+def modify_counter(route, value, operation):
+    """Modifica el contador en el archivo según la operación: 'add', 'substract' o 'set'."""
     if not os.path.exists(route):
         with open(route, "w") as f:
             f.write("0")
@@ -26,12 +19,3 @@ def modify_counter(message, operation):
         f.write(str(new_value))
 
     print(f"Nuevo valor en {route}: {new_value}")
-
-def counter_add(message):    
-    modify_counter(message, "add")
-
-def counter_substract(message):
-    modify_counter(message, "substract")
-
-def counter_set(message):
-    modify_counter(message, "set")

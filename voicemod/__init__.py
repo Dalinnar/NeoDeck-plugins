@@ -1,12 +1,13 @@
 from flask import Blueprint
 
+from voicemod.catalogue import buttons
 from voicemod.functions import *
 import uuid
 
 
 
 plugin_name = 'voicemod'  # Plugin name (must be the same as the folder name)
-plugin_version = "1.1.4"  # Plugin version
+plugin_version = "1.2.0"  # Plugin version
 creators = ["Dalinnar"]  # List of creators
 description = "Switch voices, play sounds, and control your Voicemod directly from your deck."  # Plugin description
 
@@ -46,14 +47,13 @@ plugin.metadata= {
     "description": description,
     "icon": "assets/icon.jpg"
 }
-# COMMAND MAPPING
+# Buttons and their commands: see catalogue.py
+plugin.buttons = buttons
+
+# commands without a button: the soundboard and voice folders create these
 plugin.command_map = {
     "/voicemod_playmeme": lambda message: play_meme(message),
     "/voicemod_loadvoice": lambda message: play_voice(message),
-    
-    "/voicemod_toggleBackground": lambda: toggleBackground(),
-    "/voicemod_toggleVoiceChanger": lambda : toggleVoiceChanger(),
-    "/voicemod_toggleHearMyVoice": lambda : toggleHearMyVoice(),
 }
 
 # PLUGIN MONITORS

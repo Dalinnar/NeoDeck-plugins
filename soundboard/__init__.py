@@ -1,12 +1,13 @@
 from flask import Blueprint
 from functools import partial
 
+from soundboard.catalogue import buttons
 from soundboard.functions import *
 from soundboard.routes import *
 
 
 plugin_name = 'soundboard'  # Plugin name (must be the same as the folder name)
-plugin_version = "1.0.3"  # Plugin version
+plugin_version = "1.1.0"  # Plugin version
 creators = ["Dalinnar"]  # List of creators
 description = "simple soundboard"  # Plugin description
 
@@ -27,16 +28,12 @@ plugin.metadata= {
     "description": description,
     "icon": "assets/icon.jpg"
 }
-# COMMAND MAPPING
-plugin.command_map = {
-    #"/plugin_command_1": lambda: function_1(),
-    #"/plugin_command_2": lambda: function_2(),
-    #"/plugin_command_3": lambda message: function_3(message),
-    "/soundboard_playsound" : lambda message: playsound(message),
-    "/soundboard/openfolder" : lambda message: generate_sounds_folder(message) 
-    #"/plugin_command_4": 
+# Buttons and their commands: see catalogue.py
+plugin.buttons = buttons
 
-    
+# commands without a button
+plugin.command_map = {
+    "/soundboard/openfolder": lambda message: generate_sounds_folder(message),
 }
 
 # PLUGIN MONITORS

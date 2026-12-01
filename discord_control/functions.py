@@ -265,7 +265,7 @@ def get_connection_status():
 # Arguments
 # ---------------------------------------------------------------------
 
-def _parse_args(message, expected):
+def parse_args(message, expected):
     """The arguments after the command name, padded with None."""
     args = message.split(" ", expected)[1:]
     return args + [None] * (expected - len(args))
@@ -306,12 +306,12 @@ def toggle_deafen():
 
 
 def set_mute(message):
-    value = _parse_bool(_parse_args(message, 1)[0])
+    value = _parse_bool(parse_args(message, 1)[0])
     return _change(lambda client: client.set_voice_settings(mute=value))
 
 
 def set_deafen(message):
-    value = _parse_bool(_parse_args(message, 1)[0])
+    value = _parse_bool(parse_args(message, 1)[0])
     return _change(lambda client: client.set_voice_settings(deaf=value))
 
 
@@ -333,13 +333,13 @@ def get_deafen_state():
 
 # Microphone (0-100) and output (0-200) volume
 
-def set_input_volume(message):
-    volume = _parse_volume(_parse_args(message, 1)[0], 100)
+def set_input_volume(volume):
+    volume = _parse_volume(volume, 100)
     return _change(lambda client: client.set_voice_settings(_input={"volume": volume}))
 
 
-def set_output_volume(message):
-    volume = _parse_volume(_parse_args(message, 1)[0], 200)
+def set_output_volume(volume):
+    volume = _parse_volume(volume, 200)
     return _change(lambda client: client.set_voice_settings(output={"volume": volume}))
 
 
@@ -380,8 +380,7 @@ def _select_voice_channel(channel_id):
     return _change(action)
 
 
-def join_voice_channel(message):
-    channel_id, = _parse_args(message, 1)
+def join_voice_channel(channel_id):
     if not channel_id:
         raise ValueError("Usage: /discord_join_voice_channel <channel_id>")
     return _select_voice_channel(channel_id)
@@ -415,10 +414,9 @@ def _voice_state_of(user_id):
     return next((vs for vs in states if vs["user"]["id"] == user_id), None)
 
 
-def set_user_volume(message):
+def set_user_volume(user_id=None, volume=None):
     """"!discord_set_user_volume <user_id> <0-200>". The "!" prefix makes
     NeoDeck draw it as a slider or knob."""
-    user_id, volume = _parse_args(message, 2)
     if not user_id or volume is None:
         raise ValueError("Usage: !discord_set_user_volume <user_id> <0-200>")
     volume = _parse_volume(volume, 200)
@@ -430,16 +428,15 @@ def set_user_volume(message):
 
 
 def get_user_volume(message):
-    user_id, = _parse_args(message, 1)
+    user_id, = parse_args(message, 1)
     voice_state = _voice_state_of(user_id)
     if voice_state is None:
         return None
     return max(0, min(200, round(voice_state.get("volume", 100))))
 
 
-def set_user_mute(message):
+def set_user_mute(user_id, value):
     """"/discord_set_user_mute <user_id> <true|false>" (only for me)."""
-    user_id, value = _parse_args(message, 2)
     if not user_id or value is None:
         raise ValueError("Usage: /discord_set_user_mute <user_id> <true|false>")
     mute = _parse_bool(value)
@@ -447,7 +444,7 @@ def set_user_mute(message):
 
 
 def toggle_user_mute(message):
-    user_id, = _parse_args(message, 1)
+    user_id, = parse_args(message, 1)
     with _client_lock:
         _cache.clear()
         voice_state = _voice_state_of(user_id)
@@ -459,7 +456,7 @@ def toggle_user_mute(message):
 
 def get_user_mute(message):
     """Whether I have muted that person locally."""
-    user_id, = _parse_args(message, 1)
+    user_id, = parse_args(message, 1)
     voice_state = _voice_state_of(user_id)
     return None if voice_state is None else bool(voice_state.get("mute"))
 

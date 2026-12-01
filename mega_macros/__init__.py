@@ -1,12 +1,13 @@
 from flask import Blueprint
 from functools import partial
 
+from mega_macros.catalogue import buttons
 from mega_macros.functions import *
 from mega_macros.routes import *
 
 
 plugin_name = 'mega_macros'  # Plugin name (must be the same as the folder name)
-plugin_version = "1.4.3"  # Plugin version
+plugin_version = "1.5.0"  # Plugin version
 creators = ["Dalinnar"]  # List of creators
 description = "record your own macros and start doing automatizing them"  # Plugin description
 
@@ -27,11 +28,8 @@ plugin.metadata= {
     "description": description,
     "icon": "assets/icon.jpg"
 }
-# COMMAND MAPPING
-plugin.command_map = {
-    "/MM_execute_macro": lambda message: execute_macro(message),
-    "/MM_record_macro": lambda message: record_macro(message),
-}
+# Buttons and their commands: see catalogue.py
+plugin.buttons = buttons
 
 # PLUGIN MONITORS
 plugin.monitors = {}

@@ -10,13 +10,7 @@ active_sounds = {}
 
 
 # FUNCTION 1
-def playsound(message: str):
-    parts = message.replace("/soundboard_playsound", "").strip()
-    path = parts.split(']')[0].replace('[', '').strip()
-    
-    repeat_str = parts.split(']')[1].strip() if ']' in parts else ""
-    repeat = repeat_str.lower() == "true"
-
+def playsound(path: str, repeat: bool = False):
     # Cargar y reproducir sin detener sonidos existentes
     sound = pygame.mixer.Sound(path)
     loops = -1 if repeat else 0

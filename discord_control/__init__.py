@@ -7,9 +7,10 @@ from flask import Blueprint, current_app
 
 from . import functions
 from . import routes
+from .catalogue import buttons
 
 plugin_name = "discord_control"
-plugin_version = "1.4.0"
+plugin_version = "1.5.0"
 creators = ["Dalinnar"]
 description = "Discord voice control: mute, deafen, volumes and a live current-call folder."
 
@@ -65,32 +66,22 @@ plugin.settings = {
 # ---------------------------------------------------------------------
 # Commands
 # ---------------------------------------------------------------------
+# Buttons, with their commands and state: see catalogue.py
+plugin.buttons = buttons
+
+# Commands without a button: the Current Call folder creates some of them.
+# "!" commands are drawn as sliders or knobs.
 plugin.command_map = {
-    "/discord_toggle_mute": lambda: functions.toggle_mute(),
-    "/discord_toggle_deafen": lambda: functions.toggle_deafen(),
     "/discord_set_mute": lambda message: functions.set_mute(message),
     "/discord_set_deafen": lambda message: functions.set_deafen(message),
-    "/discord_join_voice_channel": lambda message: functions.join_voice_channel(message),
-    "/discord_leave_voice_channel": lambda: functions.leave_voice_channel(),
-    "/discord_set_user_volume": lambda message: functions.set_user_volume(message),
-    "/discord_set_user_mute": lambda message: functions.set_user_mute(message),
     "/discord_toggle_user_mute": lambda message: functions.toggle_user_mute(message),
-    # "!" commands are drawn as sliders or knobs.
-    "!discord_set_user_volume": lambda message: functions.set_user_volume(message),
-    "!discord_input_volume": lambda message: functions.set_input_volume(message),
-    "!discord_output_volume": lambda message: functions.set_output_volume(message),
+    "!discord_set_user_volume": lambda message: functions.set_user_volume(
+        *functions.parse_args(message, 2)),
 }
 
-# ---------------------------------------------------------------------
-# Getters: current state of toggles and sliders
-# ---------------------------------------------------------------------
 plugin.getters = {
-    "/discord_toggle_mute": lambda: functions.get_mute_state(),
-    "/discord_toggle_deafen": lambda: functions.get_deafen_state(),
     "/discord_toggle_user_mute": lambda message: functions.get_user_mute(message),
     "!discord_set_user_volume": lambda message: functions.get_user_volume(message),
-    "!discord_input_volume": lambda: functions.get_input_volume(),
-    "!discord_output_volume": lambda: functions.get_output_volume(),
 }
 
 # NeoDeck polls these every second. All of them use the one open connection

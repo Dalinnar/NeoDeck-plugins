@@ -140,24 +140,20 @@ def get_user_playlists():
 
     return playlists_dict
 
-def add_to_playlist(message: str):    
-    playlist_id = message.split(" ",1)[1]
-
+def add_to_playlist(playlist_id):
     sp = get_spotify_client()
     track = sp.current_user_playing_track()["item"]["id"]
     sp.playlist_add_items(playlist_id, [track])
 
 
 
-def remove_from_playlist(message):
-    playlist_id = message.split(" ",1)[1]
+def remove_from_playlist(playlist_id):
     sp = get_spotify_client()
     track = sp.current_user_playing_track()["item"]["id"]
 
     sp.playlist_remove_all_occurrences_of_items(playlist_id, [track])
 
-def play_playlist(message):
-    playlist_id = message.split(" ",1)[1]
+def play_playlist(playlist_id):
     sp = get_spotify_client()
     sp.start_playback(context_uri=f"spotify:playlist:{playlist_id}")
 
@@ -232,8 +228,7 @@ def repeat_toggle():
 
 
 
-def set_volume(message):
-    volume = message.split(" ",1)[1]
+def set_volume(volume):
     sp = get_spotify_client(refresh=False)
     sp.volume(int(volume), device_id=get_device_id())
 
