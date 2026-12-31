@@ -4,10 +4,23 @@
   "creators": [
     "Dalinnar"
   ],
-  "latest_version": "1.4.3",
+  "latest_version": "1.5.0",
   "icon_url": "https://raw.githubusercontent.com/Dalinnar/NeoDeck-plugins/main/mega_macros/assets/icon.jpg",
-  "updated_at": "2026-08-27T23:39:54.551285+00:00",
+  "updated_at": "2026-12-31T20:32:30.071680+00:00",
   "releases": [
+    {
+      "version": "1.5.0",
+      "tag": "mega_macros@1.5.0",
+      "release_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/tag/mega_macros%401.5.0",
+      "published_at": "2026-12-31T20:32:13Z",
+      "assets": [
+        {
+          "name": "mega_macros-1.5.0.deck",
+          "download_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/download/mega_macros%401.5.0/mega_macros-1.5.0.deck",
+          "size": 10537
+        }
+      ]
+    },
     {
       "version": "1.4.3",
       "tag": "mega_macros@1.4.3",

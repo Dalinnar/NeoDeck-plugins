@@ -1,0 +1,25 @@
+{
+  "plugin_name": "discord_control",
+  "description": "Discord voice control: mute, deafen, volumes and a live current-call folder.",
+  "creators": [
+    "Dalinnar"
+  ],
+  "latest_version": "1.5.0",
+  "icon_url": "https://raw.githubusercontent.com/Dalinnar/NeoDeck-plugins/main/discord_control/assets/icon.jpg",
+  "updated_at": "2026-12-31T20:32:29.447321+00:00",
+  "releases": [
+    {
+      "version": "1.5.0",
+      "tag": "discord_control@1.5.0",
+      "release_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/tag/discord_control%401.5.0",
+      "published_at": "2026-12-31T20:32:11Z",
+      "assets": [
+        {
+          "name": "discord_control-1.5.0.deck",
+          "download_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/download/discord_control%401.5.0/discord_control-1.5.0.deck",
+          "size": 28747
+        }
+      ]
+    }
+  ]
+}

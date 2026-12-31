@@ -4,10 +4,23 @@
   "creators": [
     "Dalinnar"
   ],
-  "latest_version": "1.0.3",
+  "latest_version": "1.1.0",
   "icon_url": "https://raw.githubusercontent.com/Dalinnar/NeoDeck-plugins/main/soundboard/assets/icon.jpg",
-  "updated_at": "2026-08-27T23:39:55.746640+00:00",
+  "updated_at": "2026-12-31T20:32:31.271428+00:00",
   "releases": [
+    {
+      "version": "1.1.0",
+      "tag": "soundboard@1.1.0",
+      "release_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/tag/soundboard%401.1.0",
+      "published_at": "2026-12-31T20:32:12Z",
+      "assets": [
+        {
+          "name": "soundboard-1.1.0.deck",
+          "download_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/download/soundboard%401.1.0/soundboard-1.1.0.deck",
+          "size": 10232
+        }
+      ]
+    },
     {
       "version": "1.0.3",
       "tag": "soundboard@1.0.3",

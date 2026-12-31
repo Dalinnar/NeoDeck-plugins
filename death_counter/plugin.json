@@ -4,10 +4,23 @@
   "creators": [
     "Dalinnar"
   ],
-  "latest_version": "1.0.5",
+  "latest_version": "1.1.0",
   "icon_url": "https://raw.githubusercontent.com/Dalinnar/NeoDeck-plugins/main/death_counter/assets/icon.jpg",
-  "updated_at": "2026-08-27T23:39:53.882413+00:00",
+  "updated_at": "2026-12-31T20:32:28.821759+00:00",
   "releases": [
+    {
+      "version": "1.1.0",
+      "tag": "death_counter@1.1.0",
+      "release_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/tag/death_counter%401.1.0",
+      "published_at": "2026-12-31T20:32:11Z",
+      "assets": [
+        {
+          "name": "death_counter-1.1.0.deck",
+          "download_url": "https://github.com/Dalinnar/NeoDeck-plugins/releases/download/death_counter%401.1.0/death_counter-1.1.0.deck",
+          "size": 9501
+        }
+      ]
+    },
     {
       "version": "1.0.5",
       "tag": "death_counter@1.0.5",
