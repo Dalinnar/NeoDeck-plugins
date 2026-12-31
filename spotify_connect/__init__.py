@@ -2,10 +2,10 @@ from flask import Blueprint
 import os
 from spotify_connect.catalogue import buttons
 from spotify_connect.functions import (
-    PLUGIN_NAME, callback, get_user_playlists, spotyconect, status)
+    callback, get_user_playlists, spotyconect, status)
 
 # === METADATOS DEL PLUGIN ===
-plugin_name = PLUGIN_NAME
+plugin_name = 'spotify_connect'
 plugin_version = "1.2.0"
 creators = ["Dalinnar"]
 description = "Control Spotify and manage your playlists directly from your deck."
