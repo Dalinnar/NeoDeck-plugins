@@ -1,11 +1,12 @@
 from flask import Blueprint
 
+from death_counter.catalogue import buttons
 from death_counter.functions import *
 from death_counter.routes import *
 
 # CHANGE THESE VALUES FOR THE PLUGIN
 plugin_name = 'death_counter'  # Plugin name
-plugin_version = "1.0.5"  # Plugin version
+plugin_version = "1.1.0"  # Plugin version
 creators = ["Dalinnar"]  # List of creators
 description = "A simple counter to track deaths,runs, or any other actions with ease."
 
@@ -22,12 +23,8 @@ plugin.metadata= {
 plugin.settings = {
     
 }
-# COMMAND MAPPING
-plugin.command_map = {
-    "/counter_add": lambda message:counter_substract(message),
-    "/counter_substract": lambda message:counter_substract(message),
-    "/counter_set": lambda message: counter_set(message),
-}
+# Buttons and their commands: see catalogue.py
+plugin.buttons = buttons
 
 # PLUGIN MONITORS
 plugin.monitors = {}

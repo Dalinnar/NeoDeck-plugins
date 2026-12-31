@@ -1,8 +1,8 @@
-from twitch_control.__init__ import plugin_name
-import re
 import requests
 from flask import current_app,jsonify
 
+
+plugin_name = "twitch_control"
 
 def get_loaded_settings():
     if not hasattr(get_loaded_settings, "cache"):
@@ -203,9 +203,7 @@ def toggle_emote_mode():
     
 slow_mode_active = False
 
-def toggle_slow_mode(message):
-    seconds = int(message.split(" ")[1])
-    
+def toggle_slow_mode(seconds):
     global slow_mode_active
     app_settings = get_loaded_settings()
     username = app_settings.get('twitch_username', '')
@@ -238,44 +236,6 @@ def toggle_slow_mode(message):
         print(f"Error toggling slow mode: {response.status_code} - {response.text}")
         return False
     
-def setup_poll(message):
-    try:
-        # Remover comando inicial
-        message = message.split(" ", 1)[1].strip()
-
-        # Extraer opciones entre corchetes
-        parts = re.findall(r'\[(.*?)\]', message)
-        if len(parts) < 2:
-            print("Debes tener al menos un título y una opción.")
-            return
-
-        title = parts[0]
-        choices = parts[1:]
-        #remove the empty choices
-        choices = [choice for choice in choices if choice]
-
-        # Extraer configuraciones entre paréntesis (on) (1000)
-        extras = re.findall(r'\((.*?)\)', message)
-        enable_channel_points = False
-        points_per_vote = 200  # valor por defecto
-
-        if len(extras) >= 1 and extras[0].lower() == "on":
-            enable_channel_points = True
-            if len(extras) >= 2 and extras[1].isdigit():
-                points_per_vote = int(extras[1])
-
-        print(f"Creando poll con título: {title}, opciones: {choices}, puntos: {points_per_vote}, puntos activados: {enable_channel_points}")
-        create_poll(
-            title=title,
-            choices=choices,
-            duration_sec=180,
-            enable_channel_points=enable_channel_points,
-            points_per_vote=points_per_vote
-        )
-    except Exception as e:
-        print(f"Error al procesar el mensaje de la encuesta: {e}")
-    
-
 def create_poll(title, choices, duration_sec=180, enable_channel_points=False, points_per_vote=200):
     app_settings = get_loaded_settings()
     access_token = app_settings.get('access_token', '')

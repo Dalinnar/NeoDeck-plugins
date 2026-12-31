@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------
+# Category
+# ---------------------------------------------------------------------
+DISCORD_CONTROL_CATEGORY_NAME=Discord Control
+
+# ---------------------------------------------------------------------
+# Button names (key format: <PLUGIN_NAME>_<btn_key_lowercased>__btn_name,
+# where btn_key is the button's key in buttons.json, lowercased with
+# spaces -> underscores, punctuation kept as-is)
+# ---------------------------------------------------------------------
+DISCORD_CONTROL_mute__btn_name=Mute
+DISCORD_CONTROL_deafen__btn_name=Deafen
+DISCORD_CONTROL_mic_volume__btn_name=Mic Volume
+DISCORD_CONTROL_output_volume__btn_name=Output Volume
+DISCORD_CONTROL_join_voice_channel__btn_name=Join Voice Channel
+DISCORD_CONTROL_leave_voice_channel__btn_name=Leave Voice Channel
+DISCORD_CONTROL_set_user_volume__btn_name=Set User Volume
+DISCORD_CONTROL_toggle_mute_user__btn_name=Toggle Mute User
+DISCORD_CONTROL_current_call__btn_name=Current Call
+
+# ---------------------------------------------------------------------
+# Button input labels (key format: input_label__<label text>, with
+# spaces -> underscores, case and punctuation preserved EXACTLY as
+# written in buttons.json's "label" field — this is keyed off the
+# label text itself, not the input's "name")
+# ---------------------------------------------------------------------
+input_label__Channel_ID_(Discord_Dev_Mode_>_Copy_Channel_ID)=Channel ID (Discord Dev Mode > Copy Channel ID)
+input_label__User_ID=User ID
+input_label__Volume_(0-200)=Volume (0-200)
+input_label__Mute?=Mute?
+
+# ---------------------------------------------------------------------
+# Settings labels (plugin settings panel — these use the setting's
+# key/name directly, a different convention than button input labels
+# above)
+# ---------------------------------------------------------------------
+label__discord_client_id=Discord Client ID
+label__discord_client_secret=Discord Client Secret
+label__discord_redirect_uri=OAuth2 Redirect URI
+label__developer_portal_link=Open Discord Developer Portal
+label__connection_status=Discord RPC Connection Status
+
+# ---------------------------------------------------------------------
+# select input option display text (key format: select_verbose_<value>,
+# where <value> is the human-facing text from the "options" dict, e.g.
+# "options": {"true": "Mute", "false": "Unmute"})
+# ---------------------------------------------------------------------
+select_verbose_Mute=Mute
+select_verbose_Unmute=Unmute
+label__authorize=Authorize in Discord
+done__authorize=Check Discord for the prompt
+label__call_volume_format=Current Call volume control

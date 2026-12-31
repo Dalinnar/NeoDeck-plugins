@@ -191,39 +191,9 @@ class OBSManager:
 
 # ── standalone utility (no WebSocket) ────────────────────────────────────────
 
-def _parse_args(message: str, expected: int):
-    """Extrae los argumentos después del nombre del comando."""
-    parts = message.split(" ", expected)
-    args = parts[1:]  # descarta el nombre del comando
-    if len(args) < expected:
-        # faltan argumentos, rellenamos con None para detectarlo después
-        args += [None] * (expected - len(args))
-    return args
-
-
-def _set_volume(message):
-    source_name, level = _parse_args(message, 2)
-    if level is None:
-        raise ValueError("Uso: !obs_set_volume <source> <level>")
-    return get_obs_manager().set_source_volume(source_name, int(level))
-
-
-def _get_volume(message):
-    source_name, = _parse_args(message, 1)
-    if source_name is None:
-        raise ValueError("Uso: !obs_set_volume <source>")
-    return get_obs_manager().get_source_volume(source_name)
-
-def _raw_request(message):
-    match = re.search(r"\|(.*?)\|\s*\|(.*?)\|", message)
-    if not match:
-        raise ValueError("Uso: /obs_raw_request |RequestType| |RequestDataJSON|")
-    
-    request_type = match.group(1).strip()
-    raw_data = match.group(2).strip()
-    data = _parse_request_data(raw_data)
-    
-    return get_obs_manager().raw_call(request_type, data)
+def raw_request(request_type: str, raw_data: str):
+    data = _parse_request_data(raw_data.strip())
+    return get_obs_manager().raw_call(request_type.strip(), data)
 
 
 def _parse_request_data(raw_data: str) -> dict:

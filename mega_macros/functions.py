@@ -292,27 +292,26 @@ def detect_and_execute_combos(events_slice):
 # ==============================
 #   EJECUTAR MACRO
 # ==============================
-def execute_macro(message):
-    message = message.split(" ", 1)[1]
+def execute_macro(name):
     global recording
 
-    macro_file = f"{message}.json"
+    macro_file = f"{name}.json"
     path = os.path.join(MACRO_FOLDER, macro_file)
 
     # Si estamos grabando → detener
     if recording:
         saved_path = stop_recording()
         if saved_path:
-            return f"Stopped recording and saved macro '{message}' at: {saved_path}"
-        return f"Stopped recording macro '{message}'."
+            return f"Stopped recording and saved macro '{name}' at: {saved_path}"
+        return f"Stopped recording macro '{name}'."
 
     # Si NO existe → iniciar grabación
     if not os.path.exists(path):
         start_recording(macro_file)
-        return f"Macro '{message}' does not exist. Started recording it. Call again to stop recording."
+        return f"Macro '{name}' does not exist. Started recording it. Call again to stop recording."
 
     # Si existe → ejecutar
-    notify(f"Executing macro: {message}")
+    notify(f"Executing macro: {name}")
 
     with open(path, "r", encoding="utf-8") as f:
         macro = json.load(f)
@@ -394,26 +393,25 @@ def execute_macro(message):
         except:
             pass
 
-    notify(f"Macro finished: {message}")
-    return f"Macro '{message}' executed successfully."
+    notify(f"Macro finished: {name}")
+    return f"Macro '{name}' executed successfully."
 
 
 # ==============================
 #   RECORD MACRO (COMANDO)
 # ==============================
-def record_macro(message):
-    message = message.split(" ", 1)[1]
+def record_macro(name):
     global recording
 
-    macro_file = f"{message}.json"
+    macro_file = f"{name}.json"
 
     # Si está grabando → detener
     if recording:
         saved_path = stop_recording()
         if saved_path:
-            return f"Stopped recording macro '{message}' at: {saved_path}"
-        return f"Stopped recording macro '{message}'."
+            return f"Stopped recording macro '{name}' at: {saved_path}"
+        return f"Stopped recording macro '{name}'."
 
     # Comenzar grabación
     start_recording(macro_file)
-    return f"Recording macro '{message}'... Call again to stop."
+    return f"Recording macro '{name}'... Call again to stop."

@@ -25,3 +25,4 @@ OBS_STUDIO_setting_server_port=Server port
 label__server_password=Server password
 label__server_port=Server port
 label__check_connection=check connection
+label__obs_guide=Setup guide

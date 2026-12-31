@@ -1,10 +1,12 @@
 from flask import Blueprint
 import os
-from spotify_connect.functions import *
+from spotify_connect.catalogue import buttons
+from spotify_connect.functions import (
+    PLUGIN_NAME, callback, get_user_playlists, spotyconect, status)
 
 # === METADATOS DEL PLUGIN ===
-plugin_name = 'spotify_connect'
-plugin_version = "1.1.3"
+plugin_name = PLUGIN_NAME
+plugin_version = "1.2.0"
 creators = ["Dalinnar"]
 description = "Control Spotify and manage your playlists directly from your deck."
 
@@ -41,20 +43,8 @@ plugin.metadata = {
     "icon": "assets/icon.jpg"
 }
 
-plugin.command_map = {
-    "/spotyfy_add_to_playlist"      : lambda message: add_to_playlist(message),
-    "/spotyfy_remove_from_playlist" : lambda message: remove_from_playlist(message),
-    "/spotyfy_play_playlist"        : lambda message: play_playlist(message),
-    "!spotify_volume"               : lambda message: set_volume(message),
-    "/spotify_pp"                   : lambda        : play_pause(),
-    "/spotify_next"                 : lambda        : next_track(),
-    "/spotify_previous"             : lambda        : previous_track(),
-    "/spotify_shuffle"              : lambda        : shuffle_toggle(),
-    "/spotify_repeat"               : lambda        : repeat_toggle(),
-    "/spotify_follow_artist"        : lambda        : follow_artist(),
-    "/spotify_unfollow_artist"      : lambda        : unfollow_artist(),
-    "/spotify_like_song"            : lambda        : toggle_like_song(),
-}
+# Buttons and their commands: see catalogue.py
+plugin.buttons = buttons
 
 plugin.add_url_rule("/spotyconect", view_func=spotyconect)
 plugin.add_url_rule("/callback", view_func=callback)
