@@ -28,5 +28,5 @@ SPOTIFY_CONNECT_manage_playlists_input2=Playlist link
 #settings
 label__conect_to_spotify=Connect to Spotify
 label__make_your_app=Make your app
-label__Client_ID=Client ID
-label__Client_Secret=Client Secret
+label__client_id=Client ID
+label__client_secret=Client Secret
