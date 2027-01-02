@@ -1,0 +1,10 @@
+{
+  "plugin_name": "streamelements",
+  "description": "Control StreamElements: alerts, overlays, chat bot, song requests, redemptions, contests and giveaways.",
+  "creators": [
+    "Dalinnar"
+  ],
+  "latest_version": "1.0.0",
+  "icon_url": "https://raw.githubusercontent.com/Dalinnar/NeoDeck-plugins/main/streamelements/assets/icon.jpg",
+  "releases": []
+}
